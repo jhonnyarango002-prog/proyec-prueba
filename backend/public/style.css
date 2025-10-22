@@ -1,0 +1,136 @@
+/* Estilos Generales y Reset Básico */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+ .container {
+max-width: 700px;
+margin-top: 50px;
+margin-bottom: 50px;
+padding: 20px;
+background-color: #ffffff;
+border-radius: 8px;
+box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+   
+
+.contenedor-formulario {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    width: 100%;
+}
+
+h2 {
+    text-align: center;
+    color: #007bff;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 10px;
+}
+
+/* Estilos de Fieldset y Legend (Agrupación) */
+fieldset {
+    border: 1px solid #ddd;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+}
+
+legend {
+    font-weight: bold;
+    color: #007bff;
+    padding: 0 10px;
+    font-size: 1.1em;
+}
+
+/* Estilos de los Grupos de Campos */
+.grupo-campo {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #555;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box; /* Importante para el padding */
+    font-size: 1em;
+    transition: border-color 0.3s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* Estilos para Checkboxes en línea */
+.checkbox-inline label {
+    display: inline;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.checkbox-inline input[type="checkbox"] {
+    width: auto;
+    margin-right: 8px;
+}
+
+/* Estilos del Botón de Envío */
+.boton-enviar {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background-color: #28a745; /* Color verde para acción */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 20px;
+}
+
+.boton-enviar:hover {
+    background-color: #218838;
+}
+
+/* Media Query para Responsividad (móviles) */
+@media (max-width: 650px) {
+    .contenedor-formulario {
+        padding: 20px 15px;
+        margin: 10px;
+    }
+
+    h2 {
+        font-size: 1.5em;
+    }
+}

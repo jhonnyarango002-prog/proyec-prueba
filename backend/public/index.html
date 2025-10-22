@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Compra de Motocicleta con Firebase</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+
+    <script src="mi_script.js"></script>
+    
+    <style>
+        body {
+            background-color: #f8f9fa; /* CORREGIDO: punto y coma añadido */
+        }
+        .container {
+            max-width: 700px; /* CORREGIDO: punto y coma añadido */
+            margin-top: 50px; /* CORREGIDO: punto y coma añadido */
+            margin-bottom: 50px; /* CORREGIDO: punto y coma añadido */
+            padding: 20px; /* CORREGIDO: punto y coma añadido */
+            background-color: #ffffff; /* CORREGIDO: punto y coma añadido */
+            border-radius: 8px; /* CORREGIDO: punto y coma añadido */
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* CORREGIDO: punto y coma añadido */
+        }
+    </style>
+</head>
+<body>
+    
+
+    <div class="container">
+        <h2 class="text-center pb-3 border-bottom text-primary">Registro de Compra de Motocicleta</h2>
+
+        <form id="registroForm" action="#" method="POST">
+            
+            <fieldset class="p-3 border rounded mb-4">
+                <legend class="float-none w-auto p-2 h6 text-info"><i class="fas fa-motorcycle"></i> Datos de la Motocicleta</legend>
+                
+                <div class="mb-3">
+                    <label for="marca" class="form-label">Marca:</label>
+                    <input type="text" class="form-control" id="marca" name="marca" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="modelo" class="form-label">Modelo de Motocicleta:</label>
+                    <select class="form-select" id="modelo" name="modelo" required>
+                        <option value="">-- Seleccione un modelo --</option>
+                        <option value="modeloA">Modelo A</option>
+                        <option value="modeloB">Modelo B</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="año" class="form-label">Año del Modelo:</label>
+                    <input type="number" class="form-control" id="año" name="año" min="1990" max="2099" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="color" class="form-label">Color Principal:</label>
+                    <input type="text" class="form-control" id="color" name="color" required>
+                </div>
+            </fieldset>
+
+            <fieldset class="p-3 border rounded mb-4">
+                <legend class="float-none w-auto p-2 h6 text-info"><i class="fas fa-user"></i> Información del Comprador</legend>
+                
+                <div class="mb-3">
+                    <label for="nombre" class="form-label">Nombre Completo:</label>
+                    <input type="text" class="form-control" id="nombre" name="nombre" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="tipo_documento" class="form-label">Tipo de Documento:</label>
+                    <select class="form-select" id="tipo_documento" name="tipo_documento" required>
+                        <option value="cedula">Cédula de Ciudadanía</option>
+                        <option value="pasaporte">Pasaporte</option>
+                        <option value="cedula_extranjeria">Cédula de Extranjería</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="numero_documento" class="form-label">Número de Documento:</label>
+                    <input type="text" class="form-control" id="numero_documento" name="numero_documento" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="telefono" class="form-label">Teléfono de Contacto:</label>
+                    <input type="tel" class="form-control" id="telefono" name="telefono">
+                </div>
+                
+                <div class="mb-3">
+                    <label for="correo" class="form-label">Correo Electrónico:</label>
+                    <input type="email" class="form-control" id="correo" name="correo">
+                </div>
+                
+                <div class="mb-3">
+                    <label for="direccion" class="form-label">Dirección de Residencia:</label>
+                    <textarea class="form-control" id="direccion" name="direccion" rows="3"></textarea>
+                </div>
+            </fieldset>
+
+            <fieldset class="p-3 border rounded mb-4">
+                <legend class="float-none w-auto p-2 h6 text-info"><i class="fas fa-dollar-sign"></i> Pago y Documentación</legend>
+                
+                <div class="mb-3">
+                    <label for="metodo_pago" class="form-label">Método de Pago:</label>
+                    <select class="form-select" id="metodo_pago" name="metodo_pago" required>
+                        <option value="contado">Pago de Contado</option>
+                        <option value="credito">Crédito</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="precio_final" class="form-label">Precio Final Acordado:</label>
+                    <input type="number" class="form-control" id="precio_final" name="precio_final" required>
+                </div>
+
+                <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" id="requiere_tramite" name="requiere_tramite">
+                    <label class="form-check-label" for="requiere_tramite">Requiere Trámite de Traspaso / Matrícula</label>
+                </div>
+                
+                <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" id="acepto_terminos" name="acepto_terminos" required>
+                    <label class="form-check-label" for="acepto_terminos">Acepto los Términos y Condiciones de Compra (*)</label>
+                </div>
+            </fieldset>
+
+            <button type="submit" class="btn btn-success w-100">Registrar Compra</button>
+        </form>
+
+        <div class="card mt-5">
+            <div class="card-header bg-secondary text-white">
+                <h5><i class="fas fa-list-alt"></i> Historial / Registro de Compras</h5>
+            </div>
+            <div class="card-body">
+                <div id="historial-compras">
+                    <p class="text-muted">Cargando registros...</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // 3. Inicializar Firebase (¡CONFIGURACIÓN DE TU PROYECTO 'proyec-prueba' INSERTADA!)
+        const firebaseConfig = {
+            apiKey: "AIzaSyAUbHUPKj_QV5uZ8_4PYNWq7o65VCHBLVcU",
+            authDomain: "proyec-prueba-65c03.firebaseapp.com",
+            databaseURL: "https://proyec-prueba-65c03-default-rtdb.firebaseio.com",
+            projectId: "proyec-prueba-65c03",
+            storageBucket: "proyec-prueba-65c03.appspot.com",
+            messagingSenderId: "334462338135",
+            appId: "1:334462338135:web:feb8ffffd87fdb89bbb94f12"
+        };
+
+        // Inicializar Firebase
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+        const refCompras = database.ref('compras_motocicleta'); // La referencia a tu colección
+
+        const formulario = document.getElementById('registroForm');
+        const historialDiv = document.getElementById('historial-compras');
+
+        // Función para guardar los datos (Create)
+        formulario.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // 1. Recoger todos los datos del formulario
+            const datosCompra = {
+                marca: document.getElementById('marca').value,
+                modelo: document.getElementById('modelo').value,
+                año: parseInt(document.getElementById('año').value),
+                color: document.getElementById('color').value,
+                nombre: document.getElementById('nombre').value,
+                tipo_documento: document.getElementById('tipo_documento').value,
+                numero_documento: document.getElementById('numero_documento').value,
+                telefono: document.getElementById('telefono').value,
+                correo: document.getElementById('correo').value,
+                direccion: document.getElementById('direccion').value,
+                metodo_pago: document.getElementById('metodo_pago').value,
+                precio_final: parseFloat(document.getElementById('precio_final').value),
+                requiere_tramite: document.getElementById('requiere_tramite').checked,
+                fecha_registro: new Date().toLocaleString()
+            };
+
+            // 2. Guardar en Firebase Realtime Database
+            // El método push() crea un ID único automático
+            refCompras.push(datosCompra)
+                .then(() => {
+                    alert('✅ Compra registrada exitosamente en Firebase.');
+                    formulario.reset();
+                })
+                .catch((error) => {
+                    alert('❌ Error al registrar la compra: ' + error.message);
+                    console.error('Error al escribir en Firebase: ', error);
+                });
+        });
+
+        // Función para leer los datos en tiempo real (Read)
+        // on('value', ...) escucha cambios en tiempo real
+        refCompras.on('value', (snapshot) => {
+            const compras = snapshot.val();
+            
+            // Limpiar el historial anterior
+            historialDiv.innerHTML = ''; 
+
+            if (compras) {
+                // Convertir el objeto de Firebase a un array y ordenar por fecha (opcional)
+                const listaCompras = Object.keys(compras).map(key => ({
+                    id: key,
+                    ...compras[key]
+                })).reverse(); // Mostrar el más reciente primero
+
+                // Recorrer y mostrar cada registro
+                listaCompras.forEach(compra => {
+                    const card = document.createElement('div');
+                    card.className = 'card mb-3';
+                    card.innerHTML = `
+                        <div class="card-body p-3">
+                            <h6 class="card-title text-success"><i class="fas fa-motorcycle"></i> ${compra.marca} ${compra.modelo} (${compra.año}) - $${compra.precio_final.toLocaleString('es-ES')}</h6>
+                            <p class="card-text mb-1">
+                                <strong>Comprador:</strong> ${compra.nombre} (${compra.numero_documento})<br>
+                                <strong>Color:</strong> ${compra.color} | <strong>Pago:</strong> ${compra.metodo_pago}
+                            </p>
+                            <small class="text-muted">Registrado el: ${compra.fecha_registro}</small>
+                        </div>
+                    `;
+                    historialDiv.appendChild(card);
+                });
+
+            } else {
+                // Si no hay registros
+                historialDiv.innerHTML = '<p class="text-muted">Aún no hay registros de compra.</p>';
+            }
+        }, (error) => {
+            console.error('Error al leer de Firebase: ', error);
+            historialDiv.innerHTML = '<p class="text-danger">Error al cargar el historial. Revisa la consola para más detalles.</p>';
+        });
+    </script>
+
+</body>
+</html>
